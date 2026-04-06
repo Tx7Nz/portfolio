@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kittipong Portfolio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #3b82f6;
+      transition: 0.3s;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white scroll-smooth">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed w-full z-50">
+  <div class="max-w-6xl mx-auto flex justify-between p-4">
+    <h1 class="font-bold">Kittipong</h1>
+    <ul class="flex space-x-6 text-gray-300">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="h-screen flex flex-col justify-center items-center text-center">
+  <h1 class="text-6xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
+    Kittipong Ongin
+  </h1>
+  <p class="text-gray-400 mt-4">UI/UX Designer & Frontend Developer</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="p-16 max-w-4xl mx-auto" data-aos="fade-up">
+  <h2 class="text-4xl font-bold mb-6">About Me</h2>
+  <p class="text-gray-400">
+    I am a Computer Science student passionate about UI/UX design and building applications.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="p-16" data-aos="fade-up">
+  <h2 class="text-4xl font-bold mb-6 text-center">Skills</h2>
+  <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto text-gray-400">
+    <p>Java, Python</p>
+    <p>HTML, CSS, JavaScript</p>
+    <p>Flutter</p>
+    <p>MySQL</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="p-16 bg-gray-900">
+  <h2 class="text-4xl font-bold text-center mb-10">Projects</h2>
+
+  <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+    <!-- CARD -->
+    <div onclick="openModal('app')" class="cursor-pointer p-6 bg-gray-800 rounded-xl hover:scale-105 transition">
+      <h3 class="text-xl font-semibold">Movie Review App</h3>
+      <p class="text-gray-400">Flutter + PHP</p>
+    </div>
+
+    <div onclick="openModal('web')" class="cursor-pointer p-6 bg-gray-800 rounded-xl hover:scale-105 transition">
+      <h3 class="text-xl font-semibold">Movie Review Website</h3>
+      <p class="text-gray-400">PHP + MySQL</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="p-16 text-center">
+  <h2 class="text-4xl font-bold mb-6">Contact</h2>
+  <p class="text-gray-400">kittipong.ongin@gmail.com</p>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 bg-black/80 hidden justify-center items-center">
+  <div class="bg-gray-900 p-8 rounded-xl max-w-lg text-white">
+    <h2 id="modal-title" class="text-2xl font-bold mb-4"></h2>
+    <p id="modal-content" class="text-gray-400"></p>
+
+    <button onclick="closeModal()" class="mt-6 px-4 py-2 bg-blue-500 rounded">
+      Close
+    </button>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1000 });
+
+// navbar effect
+const navbar = document.getElementById("navbar");
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("bg-black/70","backdrop-blur");
+  } else {
+    navbar.classList.remove("bg-black/70","backdrop-blur");
+  }
+});
+
+// modal
+function openModal(type){
+  const modal = document.getElementById("modal");
+  const title = document.getElementById("modal-title");
+  const content = document.getElementById("modal-content");
+
+  if(type === 'app'){
+    title.innerText = "Movie Review App";
+    content.innerText = "Developed using Flutter, PHP, and MySQL. Includes rating system and user reviews.";
+  } else {
+    title.innerText = "Movie Review Website";
+    content.innerText = "Built with PHP and MySQL. Allows users to browse movies and view ratings.";
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
